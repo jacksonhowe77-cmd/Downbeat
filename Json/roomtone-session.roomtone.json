@@ -1,0 +1,103 @@
+{
+  "app": "Room Tone Click Track Studio",
+  "version": 1,
+  "bpm": 112,
+  "meter": "4/4",
+  "bpmUnit": "quarter",
+  "subdivision": 1,
+  "feel": "Hard",
+  "swing": 50,
+  "tempoPoints": [
+    {
+      "bar": 0,
+      "bpm": 112
+    }
+  ],
+  "countIn": true,
+  "countInBars": 1,
+  "accent": true,
+  "tracks": {
+    "click": true,
+    "cues": true
+  },
+  "clickRegions": [
+    {
+      "startBar": 0,
+      "lengthBars": 24
+    }
+  ],
+  "mutedTracks": {
+    "click": false,
+    "subdivision": false,
+    "accents": false,
+    "cues": false
+  },
+  "soloTrack": null,
+  "cueLeadInMode": "previous_bar",
+  "sections": [
+    {
+      "name": "Intro",
+      "bars": 4,
+      "cue": "Intro",
+      "clipStarts": {
+        "click": 0,
+        "subdivision": 0,
+        "accents": 0
+      },
+      "cueStartBar": -1,
+      "clipLengths": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      }
+    },
+    {
+      "name": "Verse",
+      "bars": 8,
+      "cue": "Verse",
+      "clipStarts": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      },
+      "cueStartBar": 3,
+      "clipLengths": {
+        "click": 8,
+        "subdivision": 8,
+        "accents": 8
+      }
+    },
+    {
+      "name": "Chorus",
+      "bars": 8,
+      "cue": "Chorus",
+      "clipStarts": {
+        "click": 12,
+        "subdivision": 12,
+        "accents": 12
+      },
+      "cueStartBar": 11,
+      "clipLengths": {
+        "click": 8,
+        "subdivision": 8,
+        "accents": 8
+      }
+    },
+    {
+      "name": "Outro",
+      "bars": 4,
+      "cue": "End",
+      "clipStarts": {
+        "click": 20,
+        "subdivision": 20,
+        "accents": 20
+      },
+      "cueStartBar": 19,
+      "clipLengths": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      }
+    }
+  ]
+} 

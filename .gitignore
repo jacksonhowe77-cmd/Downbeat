@@ -1,0 +1,5 @@
+# Local app data and tool folders (do not upload)
+.cloud-attachments/
+.freebuff/
+Json/Sessions.json
+*.tmp

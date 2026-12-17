@@ -1,0 +1,150 @@
+{
+  "app": "Room Tone Click Track Studio",
+  "version": 1,
+  "_comments": {
+    "json": "This is still strict JSON: JSON does not support // or /* */ comments. Room Tone ignores this documentation field on import; exports made by the app omit it.",
+    "identity": "Keep app and version unchanged; they identify the supported project format. When importing, the filename supplies the song/session name.",
+    "barNumbers": "Timeline bars are zero-based: bar 0 is the first bar, bar 1 the second. Cue bars may be -2 or -1 for pre-roll.",
+    "bpm": "Whole-number base tempo from 40 to 240 BPM. Keep it in sync with tempoPoints at bar 0.",
+    "meter": "Use 3/4, 4/4, or 6/8. In 6/8 bpmUnit must be dotted-quarter; in 3/4 and 4/4 it must be quarter.",
+    "subdivision": "1 = quarter notes, 2 = eighth notes, 4 = sixteenth notes.",
+    "feel": "Click timbre: Hard or Soft.",
+    "clickSound": "Choose hard, woodblock, or cowbell.",
+    "swing": "With swingVersion 2, use 0, 25, 50, 75, or 100. Zero is straight timing; higher values increase swing.",
+    "swingVersion": "Keep at 2 for the current swing scale. Older files without this field use the legacy 50-75 scale.",
+    "tempoPoints": "Add, remove, or move points to automate tempo. Each bar must be unique and non-negative; include bar 0. Each bpm is a whole number from 40 to 240.",
+    "countIn": "true enables the count-in; false disables it.",
+    "countInBars": "Count-in length, from 1 to 4 bars.",
+    "accent": "true accents the first beat; false disables the downbeat accent.",
+    "tracks": "Controls visible lanes. click is the combined click/subdivision/accent lane; cues is the voice-cue lane.",
+    "clickRegions": "Click-loop ranges. Add, remove, move, or resize entries; startBar is non-negative and lengthBars is a positive number of bars. An empty array means no click loops.",
+    "clickSilences": "Ranges where the click is cut out, even inside a click loop. Uses the same startBar/lengthBars format as clickRegions; an empty array means no cuts.",
+    "mutedTracks": "Set each track key to true or false. Keys are click, subdivision, accents, and cues.",
+    "soloTrack": "Set to null for no solo, or one of click, subdivision, accents, or cues.",
+    "cueLeadInMode": "Choose previous_bar, two_bars_before, on_beat, or dedicated_bar. The first three place cues relative to their section; dedicated_bar inserts a cue-only lead-in bar.",
+    "voiceCues": "Add, remove, or move cues here. cue must be a supported name; cueStartBar is its zero-based timeline bar; sectionIndex links to a zero-based sections array item, or use null for an unlinked cue. If this field is omitted, legacy sections[].cue fields create cues instead.",
+    "cueNames": "Supported cue names: Acapella, Band, Break, Bridge, Chorus, Count-in, End, Inst, Intro, Key Change, Outro, Pre-Chorus, Ready, Riff, Solo, Tag, Turn, Verse, 1, 2, 3, 4, 5, 6, 7. Do not use None.",
+    "sections": "Add, remove, or reorder song sections. At least one is required. Each section needs a non-empty name (up to 80 characters) and a positive whole-number bars length.",
+    "section.cue": "Optional legacy cue name on a section. Use top-level voiceCues for independently editable cues; section.cue is used only when voiceCues is omitted.",
+    "section.cueStartBar": "Optional zero-based cue position for a legacy section.cue; it must be -2 or greater. If omitted, the position follows cueLeadInMode.",
+    "section.clipStarts": "Set the zero-based start bar independently for click, subdivision, and accents. Values must be non-negative whole-number bars; changing them moves that lane's clip.",
+    "section.clipLengths": "Set each lane's clip length independently in positive whole-number bars. If omitted, each lane uses the section's bars length."
+  },
+  "bpm": 96,
+  "meter": "4/4",
+  "bpmUnit": "quarter",
+  "subdivision": 2,
+  "feel": "Hard",
+  "clickSound": "hard",
+  "swing": 0,
+  "swingVersion": 2,
+  "tempoPoints": [
+    {
+      "bar": 0,
+      "bpm": 96
+    }
+  ],
+  "countIn": true,
+  "countInBars": 1,
+  "accent": true,
+  "tracks": {
+    "click": true,
+    "cues": true
+  },
+  "clickRegions": [
+    {
+      "startBar": 0,
+      "lengthBars": 24
+    }
+  ],
+  "clickSilences": [],
+  "mutedTracks": {
+    "click": false,
+    "subdivision": false,
+    "accents": false,
+    "cues": false
+  },
+  "soloTrack": null,
+  "cueLeadInMode": "previous_bar",
+  "voiceCues": [
+    {
+      "cue": "Intro",
+      "cueStartBar": -1,
+      "sectionIndex": 0
+    },
+    {
+      "cue": "Verse",
+      "cueStartBar": 3,
+      "sectionIndex": 1
+    },
+    {
+      "cue": "Chorus",
+      "cueStartBar": 11,
+      "sectionIndex": 2
+    },
+    {
+      "cue": "End",
+      "cueStartBar": 19,
+      "sectionIndex": 3
+    }
+  ],
+  "sections": [
+    {
+      "name": "Intro",
+      "bars": 4,
+      "clipStarts": {
+        "click": 0,
+        "subdivision": 0,
+        "accents": 0
+      },
+      "clipLengths": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      }
+    },
+    {
+      "name": "Verse",
+      "bars": 8,
+      "clipStarts": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      },
+      "clipLengths": {
+        "click": 8,
+        "subdivision": 8,
+        "accents": 8
+      }
+    },
+    {
+      "name": "Chorus",
+      "bars": 8,
+      "clipStarts": {
+        "click": 12,
+        "subdivision": 12,
+        "accents": 12
+      },
+      "clipLengths": {
+        "click": 8,
+        "subdivision": 8,
+        "accents": 8
+      }
+    },
+    {
+      "name": "Outro",
+      "bars": 4,
+      "clipStarts": {
+        "click": 20,
+        "subdivision": 20,
+        "accents": 20
+      },
+      "clipLengths": {
+        "click": 4,
+        "subdivision": 4,
+        "accents": 4
+      }
+    }
+  ]
+}
+
